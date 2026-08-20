@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socios.com × Chiliz — Global Distribution Map · Cross-border rules for an on-chain security</title>
+<meta name="description" content="What actually gates cross-border distribution of a tokenised club security — the rule, the country matrix, and the Brazil routes.">
+<style>
+/*__FONTFACE__*/
+:root{
+  --ground:#212121;
+  --panel:#272727;
+  --blue:#1833CB;
+  --orange:#FF5132;
+  --white:#FFFFFF;
+  --paper:#EAEBEB;
+  --dim:rgba(234,235,235,.80);
+  --faint:rgba(234,235,235,.56);
+  --mute:rgba(234,235,235,.42);
+  --line:rgba(234,235,235,.22);
+  --lineS:rgba(234,235,235,.12);
+  --W:794px;
+  --PAD:46px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#141414}
+body{background:#141414;font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;
+  color:var(--paper);font-size:10.6px;line-height:1.52;padding:34px 0 60px}
+.doc{width:var(--W);margin:0 auto;background:var(--ground);padding:0 var(--PAD) 46px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+
+/* ---------- type ---------- */
+.mono{font-family:'Space Mono',monospace}
+.kick{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.30em;
+  color:var(--orange);text-transform:uppercase}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:41px;line-height:1.02;
+  letter-spacing:-.017em;color:var(--white);margin:14px 0 0}
+h1 .thin{font-weight:500;opacity:.60}
+h1 .dot{color:var(--orange)}
+h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;line-height:1.15;
+  letter-spacing:-.01em;color:var(--white)}
+h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12.4px;color:var(--white);margin-bottom:5px}
+.lead{font-size:12.4px;line-height:1.55;color:var(--dim);max-width:600px}
+.lead b{color:var(--white);font-weight:600}
+p{margin:0}
+b,strong{color:var(--white);font-weight:600}
+a{color:var(--orange);text-decoration:none}
+
+/* ---------- header ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-end;
+  padding:34px 0 12px;border-bottom:1px solid var(--line)}
+.lock{display:flex;align-items:center;gap:13px}
+.lock img.socios{height:25px;display:block}
+.lock .x{color:var(--faint);font-family:'Space Mono',monospace;font-size:12px}
+.lock img.chz{height:16px;display:block}
+.stamp{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;
+  color:var(--faint);text-transform:uppercase;text-align:right;line-height:1.7}
+.hero{padding:26px 0 21px;border-bottom:1px solid var(--line)}
+.hero .lead{margin-top:16px}
+.askbox{margin-top:20px;border-left:2px solid var(--orange);padding:9px 0 9px 15px;
+  font-size:11px;line-height:1.55;color:var(--faint);max-width:620px}
+.askbox .who{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--orange);display:block;margin-bottom:4px}
+
+/* ---------- sections ---------- */
+section{padding:13px 0;border-bottom:1px solid var(--line)}
+.sec-head{break-after:avoid}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:13px}
+.sec-n{font-family:'Space Mono',monospace;font-size:10px;color:var(--orange);
+  letter-spacing:.10em;font-weight:700;flex:0 0 auto}
+.sec-sub{font-size:11.4px;color:var(--faint);margin:-8px 0 16px;max-width:620px}
+
+/* ledger rows */
+.ledger{border-top:1px solid var(--lineS)}
+.led{display:grid;grid-template-columns:26px 1fr;gap:13px;padding:11px 0;border-bottom:1px solid var(--lineS)}
+.led:last-child{border-bottom:none}
+.led-n{font-family:'Space Mono',monospace;font-size:11px;color:var(--orange);font-weight:700;padding-top:1px}
+.led-b{font-size:11.4px;line-height:1.55;color:var(--dim)}
+.led-b b{color:var(--white)}
+
+/* two columns */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--lineS)}
+.two .col{padding:12px 20px 4px 0}
+.two .col+.col{padding-left:24px;border-left:1px solid var(--lineS);padding-right:0}
+.cap{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:9px}
+.cap.blue{color:var(--paper);opacity:.55}
+ul.tick{list-style:none}
+ul.tick li{position:relative;padding-left:15px;margin-bottom:7px;font-size:10.9px;
+  line-height:1.5;color:var(--dim)}
+ul.tick li:before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;background:var(--orange)}
+ul.tick.off li:before{background:var(--mute)}
+
+/* callout */
+.callout{margin-top:16px;background:var(--blue);color:#fff;padding:15px 18px;break-inside:avoid}
+.callout .cap{color:rgba(255,255,255,.72)}
+.callout p{font-size:11.2px;line-height:1.55;color:rgba(255,255,255,.94)}
+.callout b{color:#fff}
+
+/* ---------- matrix ---------- */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{font-family:'Space Mono',monospace;font-size:8.3px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--faint);text-align:left;font-weight:400;
+  padding:0 9px 7px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+tbody td{font-variant-ligatures:none;padding:8px 9px 8px 0;border-bottom:1px solid var(--lineS);
+  vertical-align:top;font-size:9.9px;line-height:1.44;color:var(--dim)}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+td.mk{color:var(--white);font-weight:700;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:-.005em}
+td.mk span{display:block;font-family:'Space Mono',monospace;font-size:8.2px;font-weight:400;
+  letter-spacing:.10em;color:var(--mute);text-transform:uppercase;margin-top:3px}
+td.last{padding-right:0}
+.tier{display:inline-block;font-family:'Space Mono',monospace;font-size:8.4px;letter-spacing:.10em;
+  padding:2px 6px;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.t1{background:var(--orange);color:#111}
+.t2{background:var(--blue);color:#fff}
+.t3{background:transparent;color:var(--faint);box-shadow:inset 0 0 0 1px var(--line)}
+.legend{display:flex;gap:20px;margin-top:12px;flex-wrap:wrap}
+.legend div{font-size:9.6px;color:var(--faint);display:flex;gap:7px;align-items:center}
+.legend b{color:var(--paper);font-weight:600}
+
+/* ---------- brazil panel ---------- */
+.panel{background:var(--panel);padding:22px 24px;break-inside:avoid}
+.panel h2{margin-bottom:4px}
+.mathstrip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--lineS);margin-top:13px}
+.mathstrip .m{padding:14px 16px 4px 0;border-right:1px solid var(--lineS)}
+.mathstrip .m:last-child{border-right:none;padding-right:0}
+.mathstrip .m:not(:first-child){padding-left:18px}
+.mathstrip .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;line-height:1;
+  color:var(--orange);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mathstrip .l{font-size:9.6px;line-height:1.4;color:var(--dim);margin-top:8px}
+
+/* ---------- diagram ---------- */
+.diagram{margin-top:2px;width:86%;margin-left:auto;margin-right:auto}
+.diagram svg{width:100%;height:auto;display:block}
+
+/* ---------- decisions ---------- */
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dec .d{border-top:2px solid var(--orange);padding-top:11px}
+.dec .q{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12.4px;color:var(--white);
+  line-height:1.25;margin-bottom:7px}
+.dec .a{font-size:10.7px;line-height:1.5;color:var(--dim)}
+.dec .a em{color:var(--orange);font-style:normal;font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* next steps */
+.steps{border-top:1px solid var(--lineS);margin-top:4px}
+.step{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid var(--lineS)}
+.step .w{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--orange);padding-top:2px}
+.step .t{font-size:10.9px;line-height:1.5;color:var(--dim)}
+
+/* footer */
+footer{padding-top:9px;font-family:'Space Mono',monospace;font-size:8.4px;line-height:1.7;
+  letter-spacing:.05em;color:var(--mute);text-transform:uppercase}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:7px;gap:20px}
+.sig img{height:13px;opacity:.55}
+footer .warn{color:var(--faint)}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:var(--ground)}
+  body{padding:0}
+  .doc{width:210mm;box-shadow:none;padding:0 var(--PAD) 0}
+  .panel,.callout,.two,.dec,.diagram,.mathstrip,.led,.step,.legend,.steps{break-inside:avoid}
+  h2,.sec-head{break-after:avoid}
+  section{break-inside:auto}
+  .brk{break-before:page;padding-top:34px}
+  a{color:var(--orange)}
+}
+html,body,.doc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ---------- small screens ---------- */
+@media screen and (max-width:860px){
+  body{padding:0 0 30px}
+  :root{--W:100%;--PAD:20px}
+  .doc{box-shadow:none}
+  h1{font-size:30px}
+  .two,.dec{grid-template-columns:1fr}
+  .two .col+.col{padding-left:0;border-left:none;border-top:1px solid var(--lineS)}
+  .mathstrip{grid-template-columns:1fr}
+  .mathstrip .m{border-right:none;border-bottom:1px solid var(--lineS);padding-left:0!important}
+  .tablewrap{overflow-x:auto}
+  .tablewrap table{min-width:700px}
+}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="top">
+    <div class="lock">
+      <img class="socios" src="__SOCIOS__" alt="Socios.com">
+      <span class="x">×</span>
+      <img class="chz" src="__CHILIZ__" alt="Chiliz">
+    </div>
+    <div class="stamp">Working note · 20 Aug 2026<br>Global Fan Equity / Global Club Credit</div>
+  </div>
+
+  <div class="hero">
+    <div class="kick">Global Distribution Map</div>
+    <h1>The token is not<br><span class="thin">the regulated object</span><span class="dot">.</span></h1>
+    <p class="lead">On-chain changes settlement and custody. It does not change <b>who is allowed to sell what to whom</b>. This note sets out what actually gates cross-border distribution of a tokenised club security, market by market, and what the answer implies for the architecture.</p>
+    <div class="askbox">
+      <span class="who">The question on the table</span>
+      What are the requirements to distribute an on-chain security issued in Europe or the US into Brazil and other markets — disclosures, registrations — and does on-chain, non-custodial issuance change the answer?
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div class="sec-n">01</div><h2>The rule, in three lines</h2></div>
+    <div class="ledger">
+      <div class="led"><div class="led-n">1</div><div class="led-b">Regulation attaches to <b>the offer and the intermediation</b> — who solicits, in which country, to whom. Never to the wrapper. A share is a share whether it sits in a CSD, a spreadsheet or a smart contract.</div></div>
+      <div class="led"><div class="led-n">2</div><div class="led-b">An EU issue <b>passports across the EEA</b>. A US issue passports across the US. <b>Neither passports beyond.</b> There is no global securities licence and no mutual recognition to lean on.</div></div>
+      <div class="led"><div class="led-n">3</div><div class="led-b">Every other market therefore needs one of exactly three things: <b>an exemption</b>, <b>a locally licensed distributor</b>, or <b>a genuine no-solicitation posture</b>. There is no fourth door — and the chain does not build one.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-n">02</div><h2>What on-chain and non-custodial actually change</h2></div>
+    <div class="two">
+      <div class="col">
+        <div class="cap">What it does change</div>
+        <ul class="tick">
+          <li><b>The legal register.</b> Switzerland's DLT Act (registered uncertificated securities, CO Art. 973d), Germany's eWpG and Spain's Ley 6/2023 all make the distributed ledger the constitutive record — no CSD in the chain of title.</li>
+          <li><b>Custody licensing.</b> If the holder holds the keys there is no safeguarding perimeter — that keeps us outside Bacen's VASP regime in Brazil and outside custody permissions elsewhere.</li>
+          <li><b>Eligibility becomes code.</b> An ERC-3643 identity registry can carry country and investor class as token attributes, with transfer rules per attribute. Chiliz Chain already runs this standard.</li>
+          <li><b>Settlement and fractionalisation.</b> Atomic, 24/7, and small enough for a €99 pack. This is the real product argument — never "we beat T+2".</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="cap blue">What it does not change</div>
+        <ul class="tick off">
+          <li><b>Who may make an offer</b>, and in which country an offer is deemed to be made.</li>
+          <li><b>Who may intermediate.</b> A global app with a Buy button is the intermediary, whatever the settlement layer.</li>
+          <li><b>Prospectus and disclosure duty</b>, and ongoing issuer reporting after the raise.</li>
+          <li><b>Transfer restrictions</b> attached to Reg S / Reg D / prospectus-exempt paper — legends, lock-ups, distribution compliance periods.</li>
+          <li>And it <b>adds</b> an obligation: eligibility has to be enforced on the <b>secondary</b> side, permanently. A compliant primary becomes a non-compliant secondary in week two if the token transfers freely.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="cap">The licence trap worth naming early</div>
+      <p><b>A MiCA CASP permission does not cover this.</b> Tokenised equity and debt are MiFID II financial instruments, and MiCA excludes financial instruments from its scope. Socios Europe's CASP licence is the right rail for Fan Tokens; a security needs a MiFID investment firm on the distribution side. Same shape everywhere: the crypto licence and the securities licence are different licences.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-n">03</div><h2>The matrix — where it can actually be sold</h2></div>
+    <p class="sec-sub">Assumes an offshore issuer (EU or US) with Securitize as issuance rail and transfer agent, and a permissioned token. Positions as at 20 Aug 2026; confirm each lane with local counsel before any offer.</p>
+    <div class="tablewrap">
+    <table>
+      <colgroup><col style="width:15%"><col style="width:28%"><col style="width:25%"><col style="width:20%"><col style="width:12%"></colgroup>
+      <thead><tr>
+        <th>Market</th><th>Status of a tokenised security</th><th>Retail lane</th><th>Who may distribute</th><th class="last">Tier</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="mk">EU / EEA<span>Passports internally</span></td>
+          <td>MiFID II financial instrument. MiCA excludes it. Prospectus Reg. 2017/1129; DLT Pilot Regime 2022/858 for trading and settlement venues.</td>
+          <td><b>Yes.</b> Prospectus, or exempt: qualified investors, fewer than 150 non-qualified persons per member state, ≥ €100k denomination, or below the national ceiling (€8m, rising to €12m under the Listing Act).</td>
+          <td>MiFID investment firm. A CASP permission is not sufficient.</td>
+          <td class="last"><span class="tier t1">Tier 1</span></td>
+        </tr>
+        <tr>
+          <td class="mk">Switzerland<span>Best issuance home</span></td>
+          <td>DLT Act in force since Feb 2021 — securities are natively on-chain, ledger is the register, no intermediary needed to transfer title.</td>
+          <td><b>Yes.</b> FinSA prospectus, or exempt: professional investors, fewer than 500 investors, ≥ CHF 100k, or under CHF 8m in 12 months.</td>
+          <td>FinSA financial services provider; adviser register for retail.</td>
+          <td class="last"><span class="tier t1">Tier 1</span></td>
+        </tr>
+        <tr>
+          <td class="mk">Liechtenstein<span>TVTG + EEA</span></td>
+          <td>TVTG (token container model) since 2020, plus the EEA prospectus passport — purpose-built for token issuance with EU reach.</td>
+          <td><b>Yes</b>, via the EEA passport.</td>
+          <td>As EEA. Local TT service provider registration for the issuance side.</td>
+          <td class="last"><span class="tier t1">Tier 1</span></td>
+        </tr>
+        <tr>
+          <td class="mk">United Kingdom<span>Outside the EEA</span></td>
+          <td>Separate regime since POATR 2024. Section 21 FSMA restricts financial promotion regardless of where the issuer sits.</td>
+          <td><b>Yes.</b> Via an FCA Public Offer Platform for raises above £5m, or the high-net-worth / sophisticated investor exemptions below.</td>
+          <td>FCA-authorised firm, or an approved Public Offer Platform.</td>
+          <td class="last"><span class="tier t1">Tier 1</span></td>
+        </tr>
+        <tr>
+          <td class="mk">United States<span>Reg S is not enough</span></td>
+          <td>Securities Act. Reg S is only a safe harbour for the <i>offshore</i> offering — it requires no directed selling efforts into the US and carries a distribution compliance period.</td>
+          <td><b>Yes, but only through a US lane:</b> Reg A+ Tier 2 up to $75m per year with investor caps for non-accredited buyers, or Reg CF up to $5m. Reg D 506(&zwnj;c) covers accredited only.</td>
+          <td>Registered broker-dealer or funding portal; SEC-registered transfer agent. Securitize holds both.</td>
+          <td class="last"><span class="tier t1">Tier 1</span></td>
+        </tr>
+        <tr>
+          <td class="mk">Brazil<span>Two different answers</span></td>
+          <td>CVM Parecer de Orientação 40/2022: equity and receivable tokens are securities (collective investment contracts). Foreign paper is effectively <b>professional-investor only</b> under the Res. 160 regime.</td>
+          <td><b>Not for foreign paper.</b> Retail requires a locally issued mirror — Res. 88 crowdfunding, a full Res. 160 offering, or a BDR. See section 04.</td>
+          <td>CVM-registered intermediary, or an authorised Res. 88 platform (Liqi, BEE4).</td>
+          <td class="last"><span class="tier t1">Tier 1</span><br><span class="tier t2" style="margin-top:4px">via wrapper</span></td>
+        </tr>
+        <tr>
+          <td class="mk">UAE<span>ADGM / DIFC</span></td>
+          <td>ADGM's FSRA and the DFSA's Investment Tokens regime both treat security tokens as securities. VARA does not cover them.</td>
+          <td>Prospectus required; in practice <b>professional clients only</b>.</td>
+          <td>ADGM or DFSA authorised firm.</td>
+          <td class="last"><span class="tier t2">Tier 2</span></td>
+        </tr>
+        <tr>
+          <td class="mk">Singapore<span>SFA exemptions</span></td>
+          <td>Tokenised capital markets products under the SFA; MAS runs Project Guardian on the institutional side.</td>
+          <td>Exemption routes only: institutional, accredited, 50 persons or fewer in 12 months, or small offers up to S$5m.</td>
+          <td>Capital Markets Services licence.</td>
+          <td class="last"><span class="tier t2">Tier 2</span></td>
+        </tr>
+        <tr>
+          <td class="mk">Hong Kong<span>SFC circulars 2023</span></td>
+          <td>Tokenised securities are securities; tokenisation is treated as a wrapper, with the SFC regulating the underlying product.</td>
+          <td>Retail only where the underlying product is SFC-authorised. Otherwise professional investors.</td>
+          <td>Type 1 licensed corporation.</td>
+          <td class="last"><span class="tier t2">Tier 2</span></td>
+        </tr>
+        <tr>
+          <td class="mk">Japan<span>Domestic STO market</span></td>
+          <td>FIEA treats them as electronically recorded transferable rights. A real domestic STO market exists, but it is built around Japanese issuers and Type I intermediaries.</td>
+          <td>Closed in practice to a foreign issue without a local partner and a domestic wrapper.</td>
+          <td>Type I financial instruments business operator.</td>
+          <td class="last"><span class="tier t3">Tier 3</span></td>
+        </tr>
+        <tr>
+          <td class="mk">Türkiye<span>Authorised, unbuilt</span></td>
+          <td>Law 7518 (Jul 2024) lets the SPK allow capital markets instruments to be issued as crypto assets. The CASP communiqués landed Mar 2025; <b>no issuance communiqué exists yet.</b></td>
+          <td>None. Foreign institutions may only be used on genuine reverse solicitation (Comm. III-37.1 Art. 9), and the SPK enforces with site access blocks.</td>
+          <td>— Domestic lane not yet open.</td>
+          <td class="last"><span class="tier t3">Tier 3</span></td>
+        </tr>
+        <tr>
+          <td class="mk">Everywhere else<span>Default posture</span></td>
+          <td>Assume an offer requires local permission until a memo says otherwise. Sanctions and embargo screening sits on top of all of it.</td>
+          <td>None until cleared.</td>
+          <td>—</td>
+          <td class="last"><span class="tier t3">Tier 3</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="legend">
+      <div><span class="tier t1">Tier 1</span> <b>Build a retail lane.</b> A working exemption or venue exists.</div>
+      <div><span class="tier t2">Tier 2</span> <b>Professional now.</b> Open immediately, no new licence.</div>
+      <div><span class="tier t3">Tier 3</span> <b>Marketing geo-fence.</b> No offer, no promotion, no local-language page.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-n">04</div><h2>Brazil — the four routes</h2></div>
+    <p class="sec-sub">Brazil is the useful worked example because the regulator has already ruled, the rails exist, and the answer splits cleanly by investor class.</p>
+    <div class="tablewrap">
+    <table>
+      <colgroup><col style="width:24%"><col style="width:15%"><col style="width:22%"><col style="width:20%"><col style="width:19%"></colgroup>
+      <thead><tr><th>Route</th><th>Ceiling</th><th>Who can buy</th><th>Custody</th><th class="last">Time to market</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mk">Professional placement<span>Foreign paper, as is</span></td>
+          <td>None</td>
+          <td>Investidor profissional — R$10m+ in investments</td>
+          <td>Non-custodial works</td>
+          <td class="last"><b>Open today</b></td>
+        </tr>
+        <tr>
+          <td class="mk">Res. 88 crowdfunding<span>Local SPV, local security</span></td>
+          <td><b>R$15m per 12 months</b></td>
+          <td>Retail, capped at R$20k per year unless qualified</td>
+          <td>Non-custodial works</td>
+          <td class="last">A quarter. Pilot-sized</td>
+        </tr>
+        <tr>
+          <td class="mk">Res. 160 full offering<span>Local issuer</span></td>
+          <td>None</td>
+          <td>Retail, unrestricted</td>
+          <td>Non-custodial works</td>
+          <td class="last">6–12 months, prospectus + coordinator</td>
+        </tr>
+        <tr>
+          <td class="mk">BDR<span>Mirror of the foreign security</span></td>
+          <td>None</td>
+          <td>Retail, unrestricted</td>
+          <td><b>Custodial by construction</b> — a Brazilian depositary holds the underlying</td>
+          <td class="last">6–12 months</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="mathstrip">
+      <div class="m"><div class="n">~151,000</div><div class="l">Packs of R$99 that fit inside a single Res. 88 year. The binding constraint is the issuer's R$15m ceiling, not the retail investor cap — at fan ticket sizes, crowdfunding is a real distribution channel, not a token gesture.</div></div>
+      <div class="m"><div class="n">15%</div><div class="l">Flat tax on offshore financial assets under Lei 14.754/2023, with annual declaration. FX was liberalised by Lei 14.286/2021. A Brazilian may lawfully <b>own</b> foreign paper — the restriction binds us as seller, not them as buyer.</div></div>
+      <div class="m"><div class="n">CVM</div><div class="l">Not Bacen. The VASP regime (Lei 14.478/2022, in force Feb 2026) governs virtual assets; tokenised securities stay with the CVM. Non-custodial keeps us out of the Bacen perimeter and changes nothing about the CVM one.</div></div>
+    </div>
+    <div class="callout">
+      <div class="cap">What counts as an offer in Brazil</div>
+      <p>Portuguese-language marketing, BRL pricing, PIX or other local rails, local influencer campaigns, anything aimed at Brazilian users. Reverse solicitation is read narrowly. <b>The geo-fence has to be a marketing geo-fence, not a checkout geo-fence</b> — the same lesson the SPK has been teaching in Türkiye, where enforcement runs through access blocks on Turkish-language sites rather than on the checkout page.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-n">05</div><h2>Disclosures — what each lane actually costs in paper</h2></div>
+    <div class="two">
+      <div class="col">
+        <div class="cap">At issuance</div>
+        <ul class="tick">
+          <li><b>Home-regime document:</b> an EU prospectus or an exemption memorandum, a Swiss FinSA prospectus, a US Form 1-A for Reg A+ or a private placement memorandum for Reg D.</li>
+          <li><b>Local-language offering document</b> in every market where we actually distribute — not a translated marketing page. Brazil requires Portuguese and applies strict <i>material publicitário</i> rules: consistency with the offering document, mandatory warnings, no return language.</li>
+          <li><b>Token-level restrictions</b> written into the contract: legends, lock-ups, and the Reg S distribution compliance period where the US lane is in play.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="cap blue">After issuance</div>
+        <ul class="tick off">
+          <li><b>Ongoing issuer reporting</b> per regime — annual and semi-annual accounts, material event disclosure. This is a permanent cost centre, and it is the part fan-facing product teams consistently underestimate.</li>
+          <li><b>Wallet-level KYC and AML</b> maintained in the identity registry. Self-custody does not mean anonymous; it means the registry, not a custodian, is the record of who is eligible.</li>
+          <li><b>Secondary market surveillance.</b> Whoever operates or points at a venue inherits obligations — including, in most regimes, when that venue is a DEX.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-n">06</div><h2>What the answer implies for the architecture</h2></div>
+    <p class="sec-sub">One issuance rail, one control plane, a distributor network added one licence at a time. The identity registry is what makes a single instrument legal in twelve different countries at once.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 700 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Issuance rail to identity registry to three distribution tiers">
+        <defs>
+          <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#FF5132"/>
+          </marker>
+          <marker id="arf" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="rgba(234,235,235,.35)"/>
+          </marker>
+        </defs>
+        <g font-family="'Space Mono',monospace" font-size="8" letter-spacing="1.4" fill="rgba(234,235,235,.56)">
+          <text x="0" y="10">01 ISSUE</text>
+          <text x="196" y="10">02 CONTROL PLANE</text>
+          <text x="430" y="10">03 DISTRIBUTE</text>
+        </g>
+
+        <!-- issuance -->
+        <rect x="0" y="70" width="160" height="72" fill="#2A2A2A" stroke="rgba(234,235,235,.22)"/>
+        <text x="16" y="96" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="12" fill="#fff">Offshore issuer</text>
+        <text x="16" y="113" font-family="'Manrope',sans-serif" font-size="9" fill="rgba(234,235,235,.66)">SPV over the club tranche</text>
+        <text x="16" y="127" font-family="'Manrope',sans-serif" font-size="9" fill="rgba(234,235,235,.66)">Securitize — transfer agent</text>
+        <line x1="160" y1="106" x2="192" y2="106" stroke="#FF5132" stroke-width="1.4" marker-end="url(#ar)"/>
+
+        <!-- registry -->
+        <rect x="196" y="52" width="188" height="108" fill="#1833CB"/>
+        <text x="212" y="76" font-family="'Space Mono',monospace" font-size="8" letter-spacing="1.6" fill="rgba(255,255,255,.72)">ERC-3643 IDENTITY REGISTRY</text>
+        <text x="212" y="98" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="13" fill="#fff">Country + investor</text>
+        <text x="212" y="114" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="13" fill="#fff">class as attributes</text>
+        <line x1="212" y1="126" x2="368" y2="126" stroke="rgba(255,255,255,.32)"/>
+        <text x="212" y="143" font-family="'Manrope',sans-serif" font-size="9" fill="rgba(255,255,255,.86)">Transfer rules per attribute — primary</text>
+        <text x="212" y="155" font-family="'Manrope',sans-serif" font-size="9" fill="rgba(255,255,255,.86)">and secondary, permanently</text>
+
+        <line x1="384" y1="70"  x2="424" y2="46"  stroke="#FF5132" stroke-width="1.4" marker-end="url(#ar)"/>
+        <line x1="384" y1="106" x2="424" y2="106" stroke="#FF5132" stroke-width="1.4" marker-end="url(#ar)"/>
+        <line x1="384" y1="142" x2="424" y2="168" stroke="rgba(234,235,235,.35)" stroke-width="1.4" marker-end="url(#arf)"/>
+
+        <!-- tiers -->
+        <rect x="428" y="22" width="272" height="50" fill="#2A2A2A" stroke="#FF5132"/>
+        <text x="442" y="42" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="11" fill="#fff">Tier 1 — licensed retail distributor</text>
+        <text x="442" y="58" font-family="'Manrope',sans-serif" font-size="9" fill="rgba(234,235,235,.66)">EU · CH · LI · UK · US · BR via local wrapper</text>
+
+        <rect x="428" y="82" width="272" height="50" fill="#2A2A2A" stroke="rgba(234,235,235,.22)"/>
+        <text x="442" y="102" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="11" fill="#fff">Tier 2 — professional placement</text>
+        <text x="442" y="118" font-family="'Manrope',sans-serif" font-size="9" fill="rgba(234,235,235,.66)">BR professional · UAE · SG · HK — open today</text>
+
+        <rect x="428" y="142" width="272" height="50" fill="none" stroke="rgba(234,235,235,.22)" stroke-dasharray="3 3"/>
+        <text x="442" y="162" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="11" fill="rgba(234,235,235,.56)">Tier 3 — transfer blocked</text>
+        <text x="442" y="178" font-family="'Manrope',sans-serif" font-size="9" fill="rgba(234,235,235,.42)">TR · JP · uncleared — and the marketing is fenced too</text>
+
+        <!-- membership band -->
+        <line x1="0" y1="212" x2="700" y2="212" stroke="rgba(234,235,235,.22)"/>
+        <text x="0" y="231" font-family="'Space Mono',monospace" font-size="8.2" letter-spacing="1.5" fill="rgba(234,235,235,.56)">THE SOCIOS MEMBERSHIP LAYER RIDES THE PACK PREMIUM, NOT THE SECURITY —</text>
+        <text x="0" y="245" font-family="'Space Mono',monospace" font-size="8.2" letter-spacing="1.5" fill="rgba(234,235,235,.56)">SO THE UTILITY TRAVELS TO ALL THREE TIERS, INCLUDING THE FENCED ONES.</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-n">07</div><h2>Two decisions before anything else</h2></div>
+    <div class="dec">
+      <div class="d">
+        <div class="q">Permissioned token, or freely transferable?</div>
+        <div class="a"><em>Recommendation — permissioned</em>Free transferability is what breaks a compliant primary. Sell correctly in five countries on Monday and the paper is in forty by Friday, several of which we are not licensed for. Permissioning is not a compromise on the crypto side; it is the thing that makes global distribution legal at all.</div>
+      </div>
+      <div class="d">
+        <div class="q">Do we hold the distribution licences, or partner per market?</div>
+        <div class="a"><em>Recommendation — partner first</em>Licences are slow, local and capital-hungry; the registry is the asset we should own. Partner per market, keep the identity registry and the membership layer in-house, and revisit owning a licence only where volume justifies it. Liqi is exactly the right shape for Brazil — as local issuer of the mirrored security, not as a pipe for a foreign token.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:none">
+    <div class="sec-head"><div class="sec-n">08</div><h2>Next steps</h2></div>
+    <div class="steps">
+      <div class="step"><div class="w">Now</div><div class="t">Brazil professional lane is <b>already open</b> — foreign paper to investidores profissionais needs no new licence, only a local placement agent. That is the fastest proof of demand in the market Alex named.</div></div>
+      <div class="step"><div class="w">This quarter</div><div class="t">Scope a <b>Res. 88 pilot</b> with an authorised platform. R$15m is roughly 151,000 packs at R$99 — enough to test the pack economics with real Brazilian retail rather than argue about them.</div></div>
+      <div class="step"><div class="w">In parallel</div><div class="t">Confirm the <b>MiFID distribution rail</b> for the EEA. The Socios Europe CASP licence does not cover a security, so this is a gap to close before any European retail lane opens, not after.</div></div>
+      <div class="step"><div class="w">Open item</div><div class="t">Does Chiliz or Socios hold, or intend to seek, a <b>Turkish CASP licence</b> under Law 7518? It matters for the $GAL layer as well as any future domestic equity lane, and no answer is on file.</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="warn">Working note for internal discussion — not legal advice and not an offer of securities. Confirm every lane with local counsel before any offer or promotion. Positions as at 20 August 2026; thresholds and regimes move.</div>
+    <div class="sig">
+      <div>Socios.com × Chiliz — Global Fan Equity / Global Club Credit · Distribution</div>
+      <img src="__SECURITIZE__" alt="Securitize">
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
